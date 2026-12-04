@@ -1,17 +1,18 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigurado } from "@/lib/config";
 
 const PUBLICAS = ["/", "/login", "/auth", "/configurar", "/manifest.webmanifest", "/sw.js"];
 
 export async function proxy(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = SUPABASE_URL;
+  const key = SUPABASE_ANON_KEY;
   const path = request.nextUrl.pathname;
   const publica = PUBLICAS.some((p) => path === p || (p !== "/" && path.startsWith(p + "/")));
 
-  if (!url || !key) {
-    if (publica) return NextResponse.next();
-    return NextResponse.redirect(new URL("/configurar", request.url));
+  if (!supabaseConfigurado() || !url || !key) {
+    // modo demonstração: sem Supabase, tudo roda com um banco local e um usuário só
+    return NextResponse.next();
   }
 
   let response = NextResponse.next({ request });

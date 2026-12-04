@@ -2,16 +2,23 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
+import { criarClienteDemo, DEMO_USER } from "./demo";
 
-export function supabaseConfigurado() {
-  return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+import { SUPABASE_ANON_KEY, SUPABASE_URL, supabaseConfigurado } from "@/lib/config";
+
+export { supabaseConfigurado };
+
+/** Sem as variáveis do Supabase, o app roda em modo demonstração (banco local em .curis-demo/). */
+export function modoDemo() {
+  return !supabaseConfigurado();
 }
 
 export async function createClient() {
+  if (modoDemo()) return criarClienteDemo();
   const cookieStore = await cookies();
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    SUPABASE_URL!,
+    SUPABASE_ANON_KEY!,
     {
       cookies: {
         getAll() {
@@ -32,7 +39,7 @@ export async function createClient() {
 /** Retorna supabase + usuário logado, ou redireciona para /login. */
 export async function requireUser() {
   await connection(); // sempre dinâmico (sessão do usuário)
-  if (!supabaseConfigurado()) redirect("/configurar");
+  if (modoDemo()) return { supabase: criarClienteDemo(), user: DEMO_USER };
   const supabase = await createClient();
   const {
     data: { user },

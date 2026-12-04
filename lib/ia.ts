@@ -1,4 +1,5 @@
 import "server-only";
+import { chaveIAPreenchida } from "@/lib/config";
 import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
@@ -7,7 +8,7 @@ import type { Banca, Dificuldade } from "./tipos";
 export const MODELO = process.env.ANTHROPIC_MODEL || "claude-opus-5-5";
 
 export function iaConfigurada() {
-  return Boolean(process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN);
+  return chaveIAPreenchida();
 }
 
 export class ErroIA extends Error {}

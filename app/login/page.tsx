@@ -8,7 +8,7 @@ export const metadata = { title: "Entrar" };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ next?: string; erro?: string }> }) {
   await connection();
-  if (!supabaseConfigurado()) redirect("/configurar");
+  if (!supabaseConfigurado()) redirect("/dashboard");
   const { next, erro } = await searchParams;
   const supabase = await createClient();
   const { data } = await supabase.auth.getUser();

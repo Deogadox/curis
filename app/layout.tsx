@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Sora, IBM_Plex_Mono } from "next/font/google";
+import { AvisoDemo } from "@/components/shell/aviso-demo";
 import "./globals.css";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", axes: ["SOFT", "WONK", "opsz"] });
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR" className={`${fraunces.variable} ${sora.variable} ${plex.variable}`}>
       <body className="min-h-dvh">
+        <AvisoDemo />
         {children}
         <script
           dangerouslySetInnerHTML={{
