@@ -8,6 +8,15 @@ Plataforma web gamificada para estudar para concursos públicos. O concurseiro e
 - Mapa da jornada em **SVG próprio**, responsivo, sem imagens externas
 - PWA (manifest + service worker simples)
 
+## Testar sem configurar nada (modo demonstração)
+
+```bash
+npm install
+npm run dev                   # abra http://localhost:3000
+```
+
+Sem as chaves do Supabase (ou com os valores de exemplo do `.env.example`), a Curis entra em **modo demonstração**: não pede conta, usa um usuário único e guarda tudo num banco local em arquivo, na pasta `.curis-demo/` (fora do Git). Dá para passar pelo onboarding, criar o **Concurso de exemplo**, resolver questões, ganhar XP, ver o mapa, fazer simulados e enviar materiais. Os dados continuam lá quando você reinicia o servidor; para recomeçar do zero, apague a pasta `.curis-demo`. Ler editais e gerar questões, flashcards e resumos continua pedindo a `ANTHROPIC_API_KEY`.
+
 ## Rodar localmente
 
 Pré-requisitos: Node 20+ (testado no 22) e uma conta no Supabase (ou o Supabase CLI com Docker).
